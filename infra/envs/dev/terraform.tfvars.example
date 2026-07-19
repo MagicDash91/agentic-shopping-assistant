@@ -1,0 +1,9 @@
+aws_region   = "us-east-1"
+project_name = "agentic-shopping-assistant"
+
+# Leave blank to use the default *.cloudfront.net domain (no Route 53 zone required).
+domain_name = ""
+
+deepseek_api_key   = "sk-..."
+openrouter_api_key = "sk-or-..."
+tavily_api_key     = "tvly-..."

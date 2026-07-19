@@ -1,0 +1,27 @@
+# Excludes Terraform's own working directories from the Docker build
+# context -- infra/envs/dev/.terraform/providers/** contains deeply nested
+# provider plugin binaries that broke `docker build`'s tar packaging
+# entirely ("archive/tar: invalid tar header") when the backend image's
+# build context was the whole repo root.
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Never bake real secrets into an image.
+.env
+
+# Not needed in the image; regenerated / not part of the app.
+__pycache__/
+**/__pycache__/
+*.pyc
+.deepeval/
+.git/
+.gitignore
+venv/
+data/seed/output/
+
+# Docs / non-runtime files.
+README.md
+*.md

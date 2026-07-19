@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+*.log
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+
+# Node (frontend tooling, if added later)
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# Data
+data/seed/output/
+*.db
+*.sqlite3

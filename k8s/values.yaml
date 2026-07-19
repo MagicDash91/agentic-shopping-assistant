@@ -1,0 +1,43 @@
+# Defaults for local `helm install`/`helm template` testing. In EKS these
+# are overridden by infra/modules/app/main.tf's helm_release `values`
+# block (image tags, secretName, serviceAccount name, WAF ACL arn).
+
+backend:
+  image: agentic-shopping-assistant/backend:dev
+  replicas: 2
+  port: 8000
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+frontend:
+  image: agentic-shopping-assistant/frontend:dev
+  replicas: 2
+  port: 80
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+serviceAccount:
+  create: true
+  name: agentic-shopping-assistant
+
+secretName: agentic-shopping-assistant-secrets
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+ingress:
+  host: "" # empty = ALB's own DNS name, no Route53/host-based rule
+  wafWebAclArn: ""

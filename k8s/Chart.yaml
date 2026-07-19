@@ -1,0 +1,6 @@
+apiVersion: v2
+name: agentic-shopping-assistant
+description: Storefront chat UI + FastAPI/LangGraph backend for the Agentic AI Shopping Assistant
+type: application
+version: 0.1.0
+appVersion: "3.0"
